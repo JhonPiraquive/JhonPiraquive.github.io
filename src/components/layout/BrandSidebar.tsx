@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { FiMenu, FiX } from "react-icons/fi";
 import { Link, usePathname } from "@/i18n/navigation";
-import { ClayButton } from "@/components/clay/ClayButton";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import type { PortfolioContent } from "@/lib/portfolio";
@@ -17,7 +16,6 @@ type BrandSidebarProps = {
 export function BrandSidebar({ content, locale }: BrandSidebarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const teachingLabel = content.nav.find((n) => n.id === "teaching")?.label ?? "Teaching";
   const close = () => setOpen(false);
 
   // Cierra el menú al cambiar de ruta
@@ -92,26 +90,15 @@ export function BrandSidebar({ content, locale }: BrandSidebarProps) {
           <SocialLinks content={content} />
 
           <nav className="mt-6 flex flex-1 flex-col gap-1">
-            {content.nav.filter((item) => item.id !== "teaching").map((item) => {
-              const href = item.href ? item.href : `#${item.id}`;
-              const isHash = href.startsWith("#");
-              if (isHash && pathname !== "/") return null;
-              return isHash ? (
-                <a key={item.id} href={href} className="clay-nav-link text-white/90" onClick={close}>
+            {pathname === "/" &&
+              content.nav.map((item) => (
+                <a key={item.id} href={`#${item.id}`} className="clay-nav-link text-white/90" onClick={close}>
                   {item.label}
                 </a>
-              ) : (
-                <Link key={item.id} href={href} className="clay-nav-link text-white/90" onClick={close}>
-                  {item.label}
-                </Link>
-              );
-            })}
+              ))}
           </nav>
 
           <div className="mt-6 space-y-4 border-t border-white/10 pt-4">
-            <ClayButton href={`/${locale}/teaching/`} className="w-full justify-center text-sm">
-              {teachingLabel} →
-            </ClayButton>
             <LanguageSwitcher locale={locale} />
           </div>
         </div>

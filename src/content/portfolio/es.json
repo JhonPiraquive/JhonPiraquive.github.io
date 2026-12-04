@@ -21,8 +21,7 @@
     { "id": "resume", "label": "Experiencia" },
     { "id": "education", "label": "Educación" },
     { "id": "posts", "label": "Publicaciones" },
-    { "id": "hobbies", "label": "Intereses" },
-    { "id": "teaching", "label": "Enseñanza", "href": "/teaching" }
+    { "id": "hobbies", "label": "Intereses" }
   ],
   "about": {
     "title": "Acerca de mí",
